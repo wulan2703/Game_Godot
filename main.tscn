@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bpkgnxi5742x7"]
+
+[ext_resource type="Script" uid="uid://fjk5xfc5nn46" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dknf7lfbh6ycp" path="res://mob.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://byn6qnrvg1b2j" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://blcxaltodf7jd" path="res://art/background.jpeg" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dpsjruurfr40g" path="res://hud.tscn" id="4_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://pxr7yrmyo2qb" path="res://art/House In a Forest Loop.ogg" id="5_272bh"]
+[ext_resource type="AudioStream" uid="uid://d3wv71apduq3c" path="res://art/gameover.wav" id="6_5vw27"]
+
+[sub_resource type="Curve2D" id="Curve2D_1bvp3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node" unique_id=1628384204]
+script = ExtResource("1_0xm2m")
+mob_scene = ExtResource("2_1bvp3")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=711738819]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_lquwl")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Player" parent="." unique_id=1457179247 instance=ExtResource("2_h2yge")]
+
+[node name="MobTimer" type="Timer" parent="." unique_id=201817766]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=592478404]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=763279815]
+wait_time = 2.0
+one_shot = true
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1256660713]
+stream = ExtResource("5_272bh")
+
+[node name="DeadSound" type="AudioStreamPlayer" parent="." unique_id=2103844191]
+stream = ExtResource("6_5vw27")
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=101625368]
+position = Vector2(240, 450)
+
+[node name="MobPath" type="Path2D" parent="." unique_id=956732684]
+curve = SubResource("Curve2D_1bvp3")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=1081867876]
+
+[node name="HUD" parent="." unique_id=207894693 instance=ExtResource("4_1bvp3")]
+
+[connection signal="hit" from="Player" to="." method="_on_player_hit"]
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="_on_hud_start_game"]
+[connection signal="start_game" from="HUD" to="." method="new_game"]
